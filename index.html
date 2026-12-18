@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0755ed">
+<title>Kepajo Enterprises</title>
+<style>
+:root{--blue:#0755ed;--navy:#071b55;--pale:#edf3ff;--line:#e5eaf4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f3f6fc;font-family:Arial,Helvetica,sans-serif;color:#101828;display:flex;justify-content:center;padding:24px 14px}
+.card{width:min(100%,520px);background:white;border-radius:28px;overflow:hidden;box-shadow:0 18px 55px #122b5b20}
+.hero{background:linear-gradient(145deg,#0644df,#0874ff);color:white;text-align:center;padding:38px 22px 76px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff0d}
+.hero:before{width:330px;height:330px;top:-190px;right:-95px}
+.hero:after{width:300px;height:300px;bottom:-225px;left:-120px}
+.logo{width:132px;height:132px;border-radius:50%;background:#fff;color:var(--navy);margin:0 auto 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 8px 24px #001d6730}
+.logo strong{font-size:58px;line-height:.9;letter-spacing:-5px}
+.logo span{font-size:12px;font-weight:800;letter-spacing:1.4px;margin-top:8px}
+h1{font-size:clamp(23px,6vw,31px);margin:0 0 8px;letter-spacing:.4px;position:relative}
+.tagline{font-size:13px;opacity:.9;margin:0;position:relative}
+.panel{margin:-42px 18px 20px;position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 26px #102b5b12;overflow:hidden}
+.section-title{display:flex;align-items:center;gap:15px;padding:22px 24px;border-bottom:1px solid var(--line);font-size:24px;font-weight:700}
+.chevron{margin-left:auto;color:#68758d;font-size:23px}
+.detail{display:flex;align-items:center;gap:17px;padding:22px 24px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.detail:last-of-type{border-bottom:0}
+.circle{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:25px}
+.meta{display:block;color:var(--blue);font-weight:700;font-size:15px;margin-bottom:5px}
+.value{font-size:clamp(16px,4vw,20px);font-weight:600;overflow-wrap:anywhere}
+.summary-wrap{padding:18px 22px 22px;border-top:1px solid var(--line)}
+button{width:100%;border:0;border-radius:14px;background:var(--blue);color:white;padding:16px 18px;font-size:17px;font-weight:700;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+.summary{display:none;margin-top:16px;padding:18px;background:#f5f8ff;border:1px solid #dfe8ff;border-radius:14px;line-height:1.6}
+.summary.show{display:block}
+.summary p{margin:0 0 9px}
+.summary ul{margin:0;padding-left:22px}
+footer{text-align:center;color:#8792a6;font-size:12px;padding:0 15px 22px}
+@media(max-width:380px){.hero{padding-top:30px}.section-title{font-size:21px;padding:18px}.detail{padding:18px}.panel{margin-left:12px;margin-right:12px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="hero">
+    <div class="logo" aria-label="Kepajo Enterprises logo"><strong>KE</strong><span>KEPAJO<br>ENTERPRISES</span></div>
+    <h1>KEPAJO ENTERPRISES</h1>
+    <p class="tagline">Business • Supplies • Production</p>
+  </header>
+  <section class="panel" aria-label="Business contact details">
+    <div class="section-title"><span>Contact</span><span class="chevron" aria-hidden="true">⌄</span></div>
+    <a class="detail" href="tel:+254721813610">
+      <span class="circle" aria-hidden="true">☎</span>
+      <span><span class="meta">Work</span><span class="value">+254 721 813 610</span></span>
+    </a>
+    <a class="detail" href="mailto:kepajo2026@gmail.com">
+      <span class="circle" aria-hidden="true">✉</span>
+      <span><span class="meta">Work</span><span class="value">kepajo2026@gmail.com</span></span>
+    </a>
+    <div class="summary-wrap">
+      <button id="summaryButton" type="button" aria-expanded="false" aria-controls="summaryContent">Summary</button>
+      <div class="summary" id="summaryContent">
+        <p>Our services include, but are not limited to the following:</p>
+        <ul>
+          <li>Computer consumables</li>
+          <li>Printing and production</li>
+          <li>General supplies</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <footer>KEPAJO ENTERPRISES</footer>
+</main>
+<script>
+const button=document.getElementById('summaryButton');
+const content=document.getElementById('summaryContent');
+button.addEventListener('click',()=>{
+  const open=content.classList.toggle('show');
+  button.setAttribute('aria-expanded',String(open));
+});
+</script>
+</body>
+</html>
